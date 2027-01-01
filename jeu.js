@@ -357,21 +357,14 @@ const PIC={vise:'<svg viewBox="0 0 64 64"><circle cx="32" cy="20" r="3"/><path d
 const figs=()=>S.figs??={},nFig=()=>Gens.FIG.filter(f=>figs()[f]).length;
 function jouerDanse(){const a=S.chap>=3?'num':['jetable','compact','argentique'][S.chap],K=a==='num'?Carriere.kit(S.car.mat):Carriere.equiper(a,S.acq);if(a==='num')K.cob=1;mission={dan:1,o:{cl:'La danseuse',mot:'',li:'quai',met:'clair',cr:[],paie:0,rival:0},K,t0:t,dur:600,prog:'fete',d1:300,ph:[],fin:0,ev:1e12,gagn:{}};
  K_=K;S.met='clair';S.theme='classique';S.heure='nuit';S.ori='v';allerA('quai');borner();cartes=K_.film||36;bat=100;mission.res=1;S.f=K_.f0;fNow=S.f;const d=clamp(7.6*S.f/25,7.6,11.5);zN=Math.max(-8,13.1-d);S.acs='danse';Object.assign(S,{flash:1,fm:'ettl',fec:0,fzo:0,rid:1,hss:0});S.niv=0;if(!K_.look||K_.look==='argentique')Object.assign(S,{mode:'M',T:1,N:K_.film?11:8,D:8});else if(K_.scenes)S.D=8;if(!K_.look)S.iso=200;S.yaw=LG.yaw;dNow=1/S.D;Feux.programme('fete',t,[],600);demandeT=1e12;S.vise=1;fCh=-1;demarrer();dire('Règle ton matériel tranquillement. Touche « Je suis prêt » et elle danse.',4);}
-// ---- Musique du mariage : l'originale du jeu, ou un fichier du joueur qui reste sur son appareil
-const mus={el:null,g:null,nom:'',url:'',va:0,db:null};
-const musIdb=new Promise(ok=>{try{const q=indexedDB.open('cvp-musique',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>{mus.db=q.result;const r=mus.db.transaction('m').objectStore('m').get('noce');r.onsuccess=()=>{if(r.result)musPose(r.result);ok();};r.onerror=ok;};q.onerror=ok;}catch(e){ok();}});
-function musPose(r){if(mus.url)URL.revokeObjectURL(mus.url);mus.nom=r?.nom||'';mus.url=r?URL.createObjectURL(new Blob([r.buf],{type:r.type||'audio/mpeg'})):'';musDit();}
-function musDit(x){$('muN').textContent=x||(mus.url?mus.nom:'Musique du jeu, piano et cordes');$('muB').textContent=mus.url?'Changer':'Mettre la mienne';$('muX').hidden=!mus.url;}
-function musInit(){if(!ac)sonInit();ac?.resume?.();if(!mus.el){const a=mus.el=new Audio();a.loop=true;a.preload='auto';a.playsInline=true;if(ac){mus.g=ac.createGain();mus.g.gain.value=0;ac.createMediaElementSource(a).connect(mus.g).connect(ac.destination);}a.onerror=()=>{if(mus.url&&a.src===mus.url){musPose(null);if(mus.va)musJoue();dire('Ta musique ne peut pas être lue, je remets celle du jeu',3);}};}}
+// ---- Musique du mariage : une seule, la même pour tous les joueurs
+const mus={el:null,g:null,va:0};try{indexedDB.deleteDatabase('cvp-musique');}catch(e){}
+function musInit(){if(!ac)sonInit();ac?.resume?.();if(!mus.el){const a=mus.el=new Audio();a.loop=true;a.preload='auto';a.playsInline=true;if(ac){mus.g=ac.createGain();mus.g.gain.value=0;ac.createMediaElementSource(a).connect(mus.g).connect(ac.destination);}}}
 // À appeler pendant un toucher : sur iPhone le son ne démarre qu'à cette condition
-function musJoue(){musInit();mus.va=1;clearTimeout(mus.fin);const u=mus.url||new URL('mariage.mp3',location.href).href;if(mus.el.src!==u)mus.el.src=u;mus.el.currentTime=0;mus.el.play().catch(e=>console.warn('musique',e));musVol(1.6);}
+function musJoue(){musInit();mus.va=1;clearTimeout(mus.fin);const u=new URL('mariage.mp3',location.href).href;if(mus.el.src!==u)mus.el.src=u;mus.el.currentTime=0;mus.el.play().catch(e=>console.warn('musique',e));musVol(1.6);}
 function musVol(d=.3){if(mus.g)mus.g.gain.setTargetAtTime(mus.va&&S.son?.26:0,ac.currentTime,d/3);}
 function musStop(){if(!mus.va)return;mus.va=0;musVol(1);mus.fin=setTimeout(()=>mus.el.pause(),1400);}
 document.addEventListener('visibilitychange',()=>{if(!mus.va)return;if(document.hidden)mus.el.pause();else{ac?.resume?.();mus.el.play().catch(()=>{});}});
-$('muB').onclick=()=>$('muF').click();$('muX').onclick=()=>{musPose(null);try{mus.db?.transaction('m','readwrite').objectStore('m').delete('noce');}catch(e){}};
-$('muF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>6e7)return musDit('Ce fichier est trop lourd, 60 Mo au maximum.');const r={nom:f.name.replace(/\.[a-z0-9]+$/i,'').replace(/[_]+/g,' ').slice(0,80),type:f.type,buf:await f.arrayBuffer()};
- const a=new Audio(),u=URL.createObjectURL(new Blob([r.buf],{type:r.type||'audio/mpeg'}));const ok=await new Promise(k=>{a.onloadedmetadata=()=>k(1);a.onerror=()=>k(0);setTimeout(()=>k(1),5000);a.preload='metadata';a.src=u;a.load();});URL.revokeObjectURL(u);if(!ok)return musDit('Ce fichier n’est pas une musique lisible. Essaie un MP3 ou un M4A.');
- musPose(r);try{mus.db?.transaction('m','readwrite').objectStore('m').put(r,'noce');}catch(e){}};
 // ---- Le grand mariage : trois étapes de dix minutes
 let gensLa=null,noD=3,noMob=null,noPh=null,noFl='';
 const noN=()=>S.noce??={},noK=()=>mission?.no?clamp((t-crepT)/mission.dur,0,1):0,noMix=a=>a[0]+(a[1]-a[0])*noK(),noEt=()=>{const A=mission.no.et;return Object.values(A).reduce((a,b)=>a+b,0);};
