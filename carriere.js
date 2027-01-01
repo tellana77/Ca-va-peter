@@ -16,14 +16,10 @@ const BOUT=[
  {id:'pro',n:'Boîtier plein format pro',p:1600,rep:26,d:'Le meilleur capteur : 25 600 ISO et des hautes lumières qui tiennent.'}];
 // Les appareils de la carrière, du jetable au pro
 const APP={
- jetable:{nom:'Jetable',fixe:{T:1/100,N:10,iso:800},D:5,f0:32,f1:32,ev:8,film:12,bruit:1.3,clip:2.4,mou:1,fl:34,tre:1,N:10,iso:800,gout:.4,look:'jetable',d:'Aucun réglage. Une molette, un flash, et l’espoir.'},
  compact:{nom:'Compact d’occasion',main:1,scenes:{Auto:{T:1/30,N:3.5,iso:800},Feux:{T:4,N:8,iso:100},Portrait:{T:1/2,N:4,iso:400,flash:1}},f0:35,f1:105,bruit:3,clip:1.5,mou:.6,fl:60,tre:1.2,N:3.5,iso:800,gout:.6,look:'compact',d:'Un zoom et un mode « feux d’artifice » sur trépied.'},
  argentique:{nom:'Reflex argentique',isoF:400,film:36,f0:28,f1:70,bruit:1.5,clip:14,mou:.3,fl:60,tre:1,N:2.8,iso:400,gout:.6,look:'argentique',d:'Vitesse, ouverture, pose B. Pellicule 400, aucun écran.'}};
 // Accessoires gagnés palier après palier : chacun change vraiment l'appareil
 const ACC={
- repere:{n:'Viseur à repères',d:'Des lignes dans le viseur pour placer le feu au bon endroit.',k:{grille:1}},
- film27:{n:'Pellicule 27 poses',d:'Plus de deux fois plus de photos par séance.',k:{film:27}},
- fine:{n:'Pellicule grain fin',d:'Deux fois moins de grain, des couleurs plus propres.',k:{bruit:.65}},
  mini:{n:'Mini-trépied',d:'L’appareil ne tremble plus : le mode Feux devient enfin net.',k:{main:0}},
  declo:{n:'Télécommande',d:'Tu déclenches sans toucher l’appareil. Plus aucune vibration.',k:{tele:1},mat:'tele'},
  comple:{n:'Complément téléobjectif',d:'Le zoom monte à 190 mm, pour entrer dans la dentelle du feu.',k:{f1:190}},
@@ -32,16 +28,11 @@ const ACC={
  gris:{n:'Filtres gris',d:'ND8 et ND64, dans le menu. Pour des poses très longues sans rien cramer.',k:{nd:1},mat:'nd'},
  cobra:{n:'Flash cobra',d:'Un vrai flash à réglages : E-TTL ou manuel de 1/1 à 1/64, zoom de tête, 2e rideau, haute vitesse.',k:{cob:1},mat:'cobra'}};
 const equiper=(a,acq=[])=>{const K={...APP[a]};for(const x of acq)if(EQ[a].includes(x))Object.assign(K,ACC[x].k);return K;};
-const EQ={jetable:['repere','film27','fine'],compact:['mini','declo','comple'],argentique:['cellule','trepied','gris','cobra']};
+const EQ={compact:['mini','declo','comple'],argentique:['cellule','trepied','gris','cobra']};
 const LOOK={jetable:{uSat:.92,uCon:.5,uFade:.42,uTo:[.02,.034,.03],uTh:[.05,.015,-.05],uK:5200},compact:{uSat:1.3,uCon:.5,uFade:0,uTo:[0,.005,.02],uTh:[.01,.005,0],uK:4300},argentique:{uSat:1.06,uCon:.46,uFade:.16,uTo:[-.012,.018,.03],uTh:[.045,.018,-.03],uK:4500}};
 const CHAP=[
- {t:'Le réveillon du village',app:'jetable',li:'montagne',met:'clair',dur:210,prog:'fete',theme:'nouvelan',min:60,cr:[],paie:0,men:[],fin:'',pal:[
-  {n:'Le premier éclat',min:60,cr:[],vert:1,gain:'repere',men:['Bonsoir ! Joli jetable. Moi c’est Marcel, je photographie les feux depuis quarante ans.'],fin:'Il y a un œil, là. Tiens, avec ces repères tu cadreras mieux.'},
-  {n:'Deux d’un coup',min:70,cr:[['duo']],vert:1,gain:'film27',men:['Une bombe, c’est bien. Deux ensemble, c’est une photo.'],fin:'Tu vois venir les choses. Voilà une vraie pellicule, ne la gâche pas.'},
-  {n:'Sans filet',min:72,cr:[['rep','clocher']],gain:'fine',men:['Maintenant, plus de lumière verte. C’est toi qui sens le moment.'],fin:'Le clocher, le feu, et personne pour te souffler. Bravo.'},
-  {n:'La série parfaite',min:72,serie:3,cr:[],gain:'compact',men:['Une bonne photo, c’est peut-être un coup de chance. Trois sur la même pellicule, c’est un photographe.'],fin:'Trois sur trois. Ce compact dormait dans mon tiroir, il est à toi.'}]},
  {t:'14 Juillet à la plage',app:'compact',li:'mer',met:'clair',dur:240,prog:'fete',theme:'juillet',min:72,cr:[],paie:30,men:[],fin:'',pal:[
-  {n:'À main levée',min:80,cr:[['main']],gain:'mini',men:['Un vrai appareil ! Mais tu n’as pas de trépied : reste en mode Auto, il fige le feu avant que ta main tremble.'],fin:'Net, sans trépied. Tu as gagné le droit d’en avoir un.'},
+  {n:'Le premier éclat',min:70,cr:[],vert:1,gain:'mini',men:['Bonsoir ! Moi c’est Marcel, je photographie les feux depuis quarante ans. Prends mon vieux compact.','Reste en mode Auto : il fige le feu avant que ta main tremble.'],fin:'Il y a un œil, là. Tiens, un mini-trépied : ta main ne tremblera plus.'},
   {n:'Le temps qui coule',min:85,cr:[['pose4'],['trio']],gain:'declo',men:['Passe en mode Feux : il garde l’œil ouvert quatre secondes, et les points deviennent des traînées.'],fin:'Tu as compris le temps de pose. Prends ça, tu ne le feras plus trembler.'},
   {n:'La dentelle',min:74,cr:[['serre']],li:'quai',gain:'comple',men:['De loin, tout le monde sait faire. Zoome, et montre-moi le cœur du feu.'],fin:'On dirait de la broderie. Avec ça, tu iras encore plus près.'},
   {n:'Trois tirages pour l’expo',min:85,serie:3,cr:[['rep','roue']],gain:'argentique',men:['J’expose samedi. Il me faut trois photos de toi, toutes avec la grande roue.'],fin:'Elles sont au mur, à côté des miennes. Tu es prêt pour mon vieux reflex.'}]},
