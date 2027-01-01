@@ -12,5 +12,7 @@ const T={jetable:{n:'JETABLE',s:'27 poses',p:'Pas de réglage. Cadre, et déclen
 compact:{n:'COMPACT',s:'Numérique d’occasion',p:'Nouveau : trois modes, un zoom et un écran.',k:['Mode Feux : 4 secondes de pose','Zoom de 35 à 105 mm','Tu vois ta photo tout de suite']},
 argentique:{n:'ARGENTIQUE',s:'Pellicule 400, 36 poses',p:'Nouveau : c’est toi qui règles la lumière.',k:['Vitesse, ouverture et pose B','Mise au point à la main','Pas d’écran : rendez-vous au labo']},
 num:{n:'REFLEX NUMÉRIQUE',s:'Tous les réglages',p:'Nouveau : l’écran, les ISO et le RAW.',k:['ISO et balance des blancs libres','Histogramme et zones cramées','Retouche du fichier RAW']}};
-return{D,T};
+// chaque dessin a ses propres dégradés, même affiché plusieurs fois
+let nd=0;const U={};for(const k in D)Object.defineProperty(U,k,{enumerable:true,get(){const n='_'+(++nd);return D[k].replace(/id="(\w+)"/g,`id="$1${n}"`).replace(/url\(#(\w+)\)/g,`url(#$1${n})`);}});
+return{D:U,T};
 })();
