@@ -1,0 +1,7 @@
+À la une ! : licences
+
+Personnages : Microsoft Rocketbox Avatar Library, licence MIT, (c) 2020 Microsoft (texte complet dans ../licences.txt).
+Matières (asphalte, trottoir, brique, béton) : Poly Haven, CC0.
+three.min.js : three.js 0.188, licence MIT, (c) 2010-2026 three.js authors.
+peerjs.min.js : PeerJS 1.5.5, licence MIT, (c) 2015 Michelle Bu and Eric Zhang.
+Ville, créatures, sons et enseignes : faits pour ce jeu. Toutes les marques affichées sont inventées.
