@@ -1,7 +1,7 @@
 // Journal des versions, affiché depuis l'accueil. À chaque mise à jour : ajouter une entrée EN HAUT de la liste.
 'use strict';
 const VERSIONS=[
-{v:'0.10',d:'1er janvier 2027',t:'Reflex pro et nouveaux feux',l:['Plus de jetable : tu commences directement avec un reflex pro plein format','Tous les feux d’artifice sont refaits : bombes plus grandes, traînes en braises, cœurs brillants','Trois nouvelles bombes : kamuro doré, mille fleurs et bombe fantôme','Le feu éclaire maintenant la ville, le ciel, la fumée et l’eau sur tes photos','Les trois premiers chapitres sont réécrits, avec neuf accessoires pro à gagner']},
+{v:'0.10',d:'1er janvier 2027',t:'Reflex pro et nouveaux feux',l:['Plus de jetable : il n’y a que des reflex pro plein format','Un « Mode professionnel » dès l’accueil : tout est débloqué, sans chrono','Tous les feux d’artifice sont refaits : bombes plus grandes, traînes en braises, cœurs brillants','Trois nouvelles bombes : kamuro doré, mille fleurs et bombe fantôme','Le feu éclaire maintenant la ville, le ciel, la fumée et l’eau sur tes photos','Les trois premiers chapitres sont réécrits, avec neuf accessoires pro à gagner']},
 {v:'0.9',d:'1er janvier 2027',t:'Versions et bêtas',l:['Le numéro de version s’affiche à l’accueil, avec l’historique des changements','La danseuse et le mariage sont marqués « Bêta » : ils vont encore évoluer']},
 {v:'0.8',d:'1er janvier 2027',t:'Le grand mariage',l:['Un mariage entier en trois étapes de dix minutes : l’hôtel, la cérémonie, le vin d’honneur','Une musique d’ambiance pour le mariage','Un hybride plein format pour la danseuse','La visée suit ton doigt']},
 {v:'0.7',d:'1er janvier 2027',t:'L’orage',l:['L’orage a sa propre carte à l’accueil','Six éclairs à collectionner']},
