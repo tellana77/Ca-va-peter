@@ -13,7 +13,8 @@ function part(A,ra,B,rb,c,f=0){if(n>=895)return;buf.set([A[0],A[1],A[2],ra,B[0],
 const loc=(x,y,z,a,r,u,f)=>[x+r*Math.cos(a)+f*Math.sin(a),y+u,z+f*Math.cos(a)-r*Math.sin(a)];
 function trepied(x,y,z,a){const L=(r,u,f)=>loc(x,y,z,a,r,u,f);for(const[r,f]of[[-.34,-.2],[.34,-.2],[0,.4]])part(L(r,0,f),.014,L(0,1.22,0),.02,[.05,.05,.055]);part(L(0,1.2,0),.03,L(0,1.34,0),.03,[.06,.06,.065]);part(L(-.045,1.4,0),.05,L(.045,1.4,0),.05,[.035,.035,.04]);part(L(0,1.4,.04),.04,L(0,1.43,.2),.045,[.04,.04,.045]);part(L(0,1.41,-.055),.012,L(.03,1.41,-.055),.012,[.25,.45,.6],1);}
 const marche=(t,v,f)=>{const c=(t*Math.abs(v)/1.38+f)*4%4,i=c|0;return{a:'m'+i,b:'m'+(i+1)%4,m:c-i};};
-function maj(t,dt,joie,cx,cz){n=0;hum=[];tetes=[];let no=0;const o2=(x,z)=>{if(no<32){omb[no*2]=x;omb[no*2+1]=z;no++;}},y=G.sol;
+let scene=null;
+function maj(t,dt,joie,cx,cz){n=0;hum=[];tetes=[];if(scene)return scene(t,dt,cx,cz,hum,omb);let no=0;const o2=(x,z)=>{if(no<32){omb[no*2]=x;omb[no*2+1]=z;no++;}},y=G.sol;
  const ecart=p=>{const d=Math.hypot(p.x+(p.ox||0)-cx,p.z-cz);if(d<1.15)p.ox=(p.ox||0)+dt*2.2*(p.x+(p.ox||0)>=cx?1:-1);else if(p.ox&&Math.hypot(p.x-cx,p.z-cz)>1.7)p.ox*=1-Math.min(1,dt*1.5);return p.x+(p.ox||0);};
  for(const p of P){const x=ecart(p);if(couple?.etat==='pose'&&Math.abs(x-couple.x)<1.2&&p.z<couple.z+1.5&&p.z>cz)continue;if(danse&&Math.abs(x-danse.x)<3.4&&p.z<danse.z+1.2)continue;if(maries&&Math.abs(x-maries.x)<1.9&&p.z<maries.z+1.6&&p.z>cz)continue;if(rival&&Math.hypot(x-rival.x,p.z-rival.z)<1)continue;
   let g='regarde';const ry=Math.sin(t*.13+p.f*3);if(p.tel&&joie>.3)g='tel';else if(joie>6&&ry>.1)g='mains';else if(joie>3&&ry>-.2)g='haut';if(p.en&&joie>1)g='haut';
@@ -39,6 +40,6 @@ function lancer(i,tt){const D=danse;if(!D||enPiste(tt))return false;const f=D.i>
 function figure(tt){if(!enPiste(tt))return null;const f=fg(danse.i),c=tt-danse.t0;const k=f[4]-f[3]<.8?.12:0;return c>=f[3]-k&&c<=f[4]+k?{n:f[0],la:1}:c<f[3]?{n:f[0],dans:f[3]-c}:null;}
 function suivante(tt){if(!enPiste(tt))return null;const f=fg(danse.i),c=tt-danse.t0;return{n:f[0],la:c>=f[3]-(f[4]-f[3]<.8?.12:0)&&c<=f[4],dans:Math.max(0,f[3]-c),fini:c>f[4],mi:(f[3]+f[4])/2-c,cle:danse.t0};}
 const poserMaries=(x,z)=>{maries={x,z,pose:'cote',av:'cote',mix:1};},poseMaries=p=>{if(maries&&maries.pose!==p&&maries.mix>.6){maries.av=maries.pose;maries.pose=p;maries.mix=0;}};
-return{init,maj,rejouer,figure,suivante,tcA,lancer,enPiste,get FIG(){return DAN_META.fig.slice(0,9).map(f=>f[0])},poserMaries,poseMaries,get maries(){return maries},set maries(v){maries=v},buf,omb,part,loc,get n(){return n},get hum(){return hum},get tetes(){return tetes},get couple(){return couple},get rival(){return rival},set rival(v){rival=v},set mentor(v){mentor=v},get mentor(){return mentor},get danse(){return danse},set danse(v){danse=v},
+return{get scene(){return scene},set scene(v){scene=v},marche,init,maj,rejouer,figure,suivante,tcA,lancer,enPiste,get FIG(){return DAN_META.fig.slice(0,9).map(f=>f[0])},poserMaries,poseMaries,get maries(){return maries},set maries(v){maries=v},buf,omb,part,loc,get n(){return n},get hum(){return hum},get tetes(){return tetes},get couple(){return couple},get rival(){return rival},set rival(v){rival=v},set mentor(v){mentor=v},get mentor(){return mentor},get danse(){return danse},set danse(v){danse=v},
  demande(){couple={etat:'demande',d:duo++%2};},accepte(x,z){Object.assign(couple,{etat:'pose',x,z,s:Math.random()<.5?-1:1});},part_(){if(couple)couple.etat==='pose'?couple.etat='part':couple=null;},get public(){return P}};
 })();
