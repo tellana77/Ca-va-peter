@@ -7,7 +7,7 @@ const BOUT=[
  {id:'batt',n:'Batterie de rechange',p:50,d:'Prend le relais toute seule quand la première est vide.'},
  {id:'nd',n:'Filtres gris ND8 et ND64',p:55,d:'Pour tenir des poses très longues sans cramer la ville.'},
  {id:'housse',n:'Pare-soleil et housse de pluie',p:65,d:'Trois fois moins de gouttes sur la lentille.'},
- {id:'cobra',n:'Flash cobra',p:120,d:'Assez puissant pour un portrait fermé à f/11.'},
+ {id:'cobra',n:'Flash cobra',p:120,d:'E-TTL, manuel de 1/1 à 1/64, zoom de tête, 2e rideau et haute vitesse.'},
  {id:'carbone',n:'Trépied carbone',p:140,d:'Encaisse les rafales de vent et la foule qui saute.'},
  {id:'stand28',n:'24-70 mm f/2,8',p:220,d:'Plus lumineux et net jusque dans les coins.'},
  {id:'ugc',n:'Ultra grand-angle 14 mm',p:240,d:'Ouvre la bague de focale jusqu’à 14 mm.'},
@@ -18,7 +18,7 @@ const BOUT=[
 const APP={
  jetable:{nom:'Jetable',fixe:{T:1/100,N:10,iso:800},D:5,f0:32,f1:32,ev:8,film:12,bruit:1.3,clip:2.4,mou:1,fl:34,tre:1,N:10,iso:800,gout:.4,look:'jetable',d:'Aucun réglage. Une molette, un flash, et l’espoir.'},
  compact:{nom:'Compact d’occasion',main:1,scenes:{Auto:{T:1/30,N:3.5,iso:800},Feux:{T:4,N:8,iso:100},Portrait:{T:1/2,N:4,iso:400,flash:1}},f0:35,f1:105,bruit:3,clip:1.5,mou:.6,fl:60,tre:1.2,N:3.5,iso:800,gout:.6,look:'compact',d:'Un zoom et un mode « feux d’artifice » sur trépied.'},
- argentique:{nom:'Reflex argentique',isoF:400,film:36,f0:28,f1:70,bruit:1.5,clip:14,mou:.3,fl:90,tre:1,N:2.8,iso:400,gout:.6,look:'argentique',d:'Vitesse, ouverture, pose B. Pellicule 400, aucun écran.'}};
+ argentique:{nom:'Reflex argentique',isoF:400,film:36,f0:28,f1:70,bruit:1.5,clip:14,mou:.3,fl:60,tre:1,N:2.8,iso:400,gout:.6,look:'argentique',d:'Vitesse, ouverture, pose B. Pellicule 400, aucun écran.'}};
 // Accessoires gagnés palier après palier : chacun change vraiment l'appareil
 const ACC={
  repere:{n:'Viseur à repères',d:'Des lignes dans le viseur pour placer le feu au bon endroit.',k:{grille:1}},
@@ -30,7 +30,7 @@ const ACC={
  cellule:{n:'Cellule à main',d:'L’aiguille d’exposition apparaît : tu sais avant de déclencher si c’est trop clair ou trop sombre.',k:{cellule:1}},
  trepied:{n:'Trépied lourd',d:'Trois fois plus stable, même dans les rafales.',k:{tre:.35}},
  gris:{n:'Filtres gris',d:'ND8 et ND64, dans le menu. Pour des poses très longues sans rien cramer.',k:{nd:1},mat:'nd'},
- cobra:{n:'Flash cobra',d:'Trois fois plus puissant. Il te suivra jusqu’aux mariages.',k:{fl:260},mat:'cobra'}};
+ cobra:{n:'Flash cobra',d:'Un vrai flash à réglages : E-TTL ou manuel de 1/1 à 1/64, zoom de tête, 2e rideau, haute vitesse.',k:{cob:1},mat:'cobra'}};
 const equiper=(a,acq=[])=>{const K={...APP[a]};for(const x of acq)if(EQ[a].includes(x))Object.assign(K,ACC[x].k);return K;};
 const EQ={jetable:['repere','film27','fine'],compact:['mini','declo','comple'],argentique:['cellule','trepied','gris','cobra']};
 const LOOK={jetable:{uSat:.92,uCon:.5,uFade:.42,uTo:[.02,.034,.03],uTh:[.05,.015,-.05],uK:5200},compact:{uSat:1.3,uCon:.5,uFade:0,uTo:[0,.005,.02],uTh:[.01,.005,0],uK:4300},argentique:{uSat:1.06,uCon:.46,uFade:.16,uTo:[-.012,.018,.03],uTh:[.045,.018,-.03],uK:4500}};
@@ -57,8 +57,8 @@ const CHAP=[
  {t:'Le Nouvel An de la ville',li:'pont',met:'brume',dur:600,prog:'soiree',d1:240,theme:'nouvelan',min:80,rival:86,besoin:6,cr:[['v'],['rep','arches'],['portrait']],paie:420,men:['La mairie t’a choisi, toi. Toute la ville verra cette photo demain matin.','La brume avale le feu : ouvre un peu plus que d’habitude.'],fin:'Elle est sur tous les arrêts de bus. Je suis passé devant trois fois.'},
  {t:'Concours international',li:'quai',met:'bruine',dur:600,prog:'soiree',d1:240,theme:'ete',min:90,rival:92,besoin:10,cr:[['rep','pont'],['reflet'],['trio'],['bruit']],paie:1000,men:['Je n’ai plus rien à t’apprendre. Ce soir, je suis seulement venu regarder.'],fin:'Première place. Tu te souviens du jetable ?'}];
 const SPE={portrait:{n:'Portraitiste',f:m=>m.portrait>1||m.danse},paysage:{n:'Paysagiste',f:m=>m.sujets.length&&m.hor>.1},detail:{n:'Chasseur de détail',f:m=>m.f>=60},retro:{n:'Âme argentique',f:m=>!!m.film}};
-const PRO={bruit:.55,clip:8,iso:25600,N:2.8,f0:14,f1:200,mou:0,tre:.45,tele:1,nd:1,fl:260,gout:.5,bat:0,nom:'Plein format pro'};
-function kit(m){const h=x=>m.includes(x);return{bruit:h('pro')?.5:h('expert')?1:2.1,clip:h('pro')?9:h('expert')?6:3.2,iso:h('pro')?25600:h('expert')?12800:3200,N:h('stand28')?2.8:4,f0:h('ugc')?14:24,f1:h('zoom')?200:70,mou:h('stand28')?0:.45,tre:h('carbone')?.35:1.3,tele:h('tele'),nd:h('nd'),fl:h('cobra')?260:60,gout:h('housse')?.33:1,bat:h('batt')?2:1,nom:h('pro')?'Plein format pro':h('expert')?'Boîtier expert':'Vieux reflex'};}
+const PRO={bruit:.55,clip:8,iso:25600,N:2.8,f0:14,f1:200,mou:0,tre:.45,tele:1,nd:1,cob:1,fl:260,gout:.5,bat:0,nom:'Plein format pro'};
+function kit(m){const h=x=>m.includes(x);return{bruit:h('pro')?.5:h('expert')?1:2.1,clip:h('pro')?9:h('expert')?6:3.2,iso:h('pro')?25600:h('expert')?12800:3200,N:h('stand28')?2.8:4,f0:h('ugc')?14:24,f1:h('zoom')?200:70,mou:h('stand28')?0:.45,tre:h('carbone')?.35:1.3,tele:h('tele'),nd:h('nd'),cob:h('cobra')?1:0,fl:60,gout:h('housse')?.33:1,bat:h('batt')?2:1,nom:h('pro')?'Plein format pro':h('expert')?'Boîtier expert':'Vieux reflex'};}
 const F={saule:'un saule doré',coeur:'un cœur rouge',palmier:'un palmier',crossette:'une crossette en croix',chrysantheme:'un chrysanthème',anneau:'un anneau',dahlia:'un dahlia'};
 const REP={roue:'la grande roue',pont:'le pont suspendu',phare:'le phare',tour:'la grande tour',arches:'le pont aux arches',clocher:'le clocher'};
 // Le mariage : un organisateur t'engage, tu rends un album de quatre photos
