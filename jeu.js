@@ -75,7 +75,7 @@ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();S.beau=0;save();di
 let aRedim=false,expo=null,t=0,last=0,fNow=S.f,dNow=1/S.D,card=false,occupe='',compte=0,moy=.1,gainOeil=1,frames=0,lent=0,mesT=0,prevCam=null,secousse=-9,zoomV,actif=false,dernierHist=null;
 let LG=null,POS=[0,5,0],xN=0,zN=0,jx=0,jz=0,pasS=0,crepT=0,panne=-9,averse=0,hN=1.7,bj=null,surN=0,armee=true,gouttes=0,bat=100,cartes=99,mission=null,pris=0,demandeT=70,joie=0;
 const met=()=>{const m=MET[S.met]||{};return averse>t?{...m,...MET.bruine}:m;},gust=tt=>met().vent||S.vent>2?Math.max(0,Math.sin(tt*.43)+Math.sin(tt*1.07+2)-.75):0;
-function allerA(k){if(!mission?.no){Gens.scene=null;document.body.classList.remove('noce');}LG=Lieux.faire(k);Moteur.lieu(LG);Gens.init(LG);Orage.fin();Moteur.viderCiel();Feux.vider();Feux.base=LG.tir;S.lieu=k;xN=zN=0;Feux.theme=S.theme;averse=0;panne=-9;surN=0;S.yaw=LG.yaw;S.pitch=LG.pitch+(S.ori==='v'?.14:0);gouttes=0;prevCam=null;moy=.1;}
+function allerA(k){if(!mission?.no){musStop();Gens.scene=null;document.body.classList.remove('noce');}LG=Lieux.faire(k);Moteur.lieu(LG);Gens.init(LG);Orage.fin();Moteur.viderCiel();Feux.vider();Feux.base=LG.tir;S.lieu=k;xN=zN=0;Feux.theme=S.theme;averse=0;panne=-9;surN=0;S.yaw=LG.yaw;S.pitch=LG.pitch+(S.ori==='v'?.14:0);gouttes=0;prevCam=null;moy=.1;}
 const br=(x,s)=>Math.sin(x*1.7+s)*.5+Math.sin(x*3.9+s*2.3)*.28+Math.sin(x*8.3+s*4.1)*.13+Math.sin(x*21+s*1.3)*.035;
 function camera(tt){const m=S.pied==='m',a=m?(S.stab?.0016:.0105):(S.stab?.00012:0);let y=S.yaw+a*br(tt,1),p=S.pitch+a*br(tt,5),r=S.niv*Math.PI/180+(m?a*2*br(tt*.6,9):0);
  const gu=gust(tt)*.0016*(m?1.2:K_.tre);if(gu){p+=gu*(Math.sin(tt*31)*.6+Math.sin(tt*47+1)*.4);y+=gu*(Math.sin(tt*27+2)*.6+Math.sin(tt*53)*.4);}
@@ -289,7 +289,7 @@ $('pSave').onclick=async()=>{const nom='ca-va-peter-'+Math.round(courant.id)+'.j
  $('pSave').textContent='Appui long sur la photo';setTimeout(()=>$('pSave').textContent='Enregistrer',3000);};
 $('bAlb').onclick=$('gAlb').onclick=()=>{if(expo||bj)return;album();volet('alb');};
 $('bDef').onclick=()=>{$('lcom').innerHTML=COM.map(c=>`<li class="${S.faites.includes(c.id)?'ok':''}"><b>${c.n}</b>${c.d}</li>`).join('');volet('com');};
-$('bSon').onclick=()=>{S.son=+!S.son;if(bus)bus.gain.value=S.son?.36:0;majSon();save();};const majSon=()=>{$('bSon').textContent=S.son?'Son':'Muet';$('bSon').setAttribute('aria-pressed',!!S.son);};majSon();
+$('bSon').onclick=()=>{S.son=+!S.son;if(bus)bus.gain.value=S.son?.36:0;musVol();majSon();save();};const majSon=()=>{$('bSon').textContent=S.son?'Son':'Muet';$('bSon').setAttribute('aria-pressed',!!S.son);};majSon();
 // ---------- Boîtier ----------
 let sel='T',tactile=false;const dial=$('dial');
 $('tuiles').innerHTML=Object.entries(PAR).map(([k,p])=>`<button data-k="${k}"><small>${p.n}</small><span></span></button>`).join('');
@@ -357,6 +357,21 @@ const PIC={vise:'<svg viewBox="0 0 64 64"><circle cx="32" cy="20" r="3"/><path d
 const figs=()=>S.figs??={},nFig=()=>Gens.FIG.filter(f=>figs()[f]).length;
 function jouerDanse(){const a=S.chap>=3?'num':['jetable','compact','argentique'][S.chap],K=a==='num'?Carriere.kit(S.car.mat):Carriere.equiper(a,S.acq);if(a==='num')K.cob=1;mission={dan:1,o:{cl:'La danseuse',mot:'',li:'quai',met:'clair',cr:[],paie:0,rival:0},K,t0:t,dur:600,prog:'fete',d1:300,ph:[],fin:0,ev:1e12,gagn:{}};
  K_=K;S.met='clair';S.theme='classique';S.heure='nuit';S.ori='v';allerA('quai');borner();cartes=K_.film||36;bat=100;mission.res=1;S.f=K_.f0;fNow=S.f;const d=clamp(7.6*S.f/25,7.6,11.5);zN=Math.max(-8,13.1-d);S.acs='danse';Object.assign(S,{flash:1,fm:'ettl',fec:0,fzo:0,rid:1,hss:0});S.niv=0;if(!K_.look||K_.look==='argentique')Object.assign(S,{mode:'M',T:1,N:K_.film?11:8,D:8});else if(K_.scenes)S.D=8;if(!K_.look)S.iso=200;S.yaw=LG.yaw;dNow=1/S.D;Feux.programme('fete',t,[],600);demandeT=1e12;S.vise=1;fCh=-1;demarrer();dire('Règle ton matériel tranquillement. Touche « Je suis prêt » et elle danse.',4);}
+// ---- Musique du mariage : l'originale du jeu, ou un fichier du joueur qui reste sur son appareil
+const mus={el:null,g:null,nom:'',url:'',va:0,db:null};
+const musIdb=new Promise(ok=>{try{const q=indexedDB.open('cvp-musique',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>{mus.db=q.result;const r=mus.db.transaction('m').objectStore('m').get('noce');r.onsuccess=()=>{if(r.result)musPose(r.result);ok();};r.onerror=ok;};q.onerror=ok;}catch(e){ok();}});
+function musPose(r){if(mus.url)URL.revokeObjectURL(mus.url);mus.nom=r?.nom||'';mus.url=r?URL.createObjectURL(new Blob([r.buf],{type:r.type||'audio/mpeg'})):'';musDit();}
+function musDit(x){$('muN').textContent=x||(mus.url?mus.nom:'Musique du jeu, piano et cordes');$('muB').textContent=mus.url?'Changer':'Mettre la mienne';$('muX').hidden=!mus.url;}
+function musInit(){if(!ac)sonInit();ac?.resume?.();if(!mus.el){const a=mus.el=new Audio();a.loop=true;a.preload='auto';a.playsInline=true;if(ac){mus.g=ac.createGain();mus.g.gain.value=0;ac.createMediaElementSource(a).connect(mus.g).connect(ac.destination);}a.onerror=()=>{if(mus.url&&a.src===mus.url){musPose(null);if(mus.va)musJoue();dire('Ta musique ne peut pas être lue, je remets celle du jeu',3);}};}}
+// À appeler pendant un toucher : sur iPhone le son ne démarre qu'à cette condition
+function musJoue(){musInit();mus.va=1;clearTimeout(mus.fin);const u=mus.url||new URL('mariage.mp3',location.href).href;if(mus.el.src!==u)mus.el.src=u;mus.el.currentTime=0;mus.el.play().catch(e=>console.warn('musique',e));musVol(1.6);}
+function musVol(d=.3){if(mus.g)mus.g.gain.setTargetAtTime(mus.va&&S.son?.26:0,ac.currentTime,d/3);}
+function musStop(){if(!mus.va)return;mus.va=0;musVol(1);mus.fin=setTimeout(()=>mus.el.pause(),1400);}
+document.addEventListener('visibilitychange',()=>{if(!mus.va)return;if(document.hidden)mus.el.pause();else{ac?.resume?.();mus.el.play().catch(()=>{});}});
+$('muB').onclick=()=>$('muF').click();$('muX').onclick=()=>{musPose(null);try{mus.db?.transaction('m','readwrite').objectStore('m').delete('noce');}catch(e){}};
+$('muF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>6e7)return musDit('Ce fichier est trop lourd, 60 Mo au maximum.');const r={nom:f.name.replace(/\.[a-z0-9]+$/i,'').replace(/[_]+/g,' ').slice(0,80),type:f.type,buf:await f.arrayBuffer()};
+ const a=new Audio(),u=URL.createObjectURL(new Blob([r.buf],{type:r.type||'audio/mpeg'}));const ok=await new Promise(k=>{a.onloadedmetadata=()=>k(1);a.onerror=()=>k(0);setTimeout(()=>k(1),5000);a.preload='metadata';a.src=u;a.load();});URL.revokeObjectURL(u);if(!ok)return musDit('Ce fichier n’est pas une musique lisible. Essaie un MP3 ou un M4A.');
+ musPose(r);try{mus.db?.transaction('m','readwrite').objectStore('m').put(r,'noce');}catch(e){}};
 // ---- Le grand mariage : trois étapes de dix minutes
 let gensLa=null,noD=3,noMob=null,noPh=null,noFl='';
 const noN=()=>S.noce??={},noK=()=>mission?.no?clamp((t-crepT)/mission.dur,0,1):0,noMix=a=>a[0]+(a[1]-a[0])*noK(),noEt=()=>{const A=mission.no.et;return Object.values(A).reduce((a,b)=>a+b,0);};
@@ -365,8 +380,8 @@ function noVue(){if(!mission?.no)return{};const k=noK();noL.fill(0);noLc.fill(0)
 const noProj=(p,c,f)=>{const b=Moteur.basis(c),d=[p[0]-POS[0],p[1]-POS[1],p[2]-POS[2]],o=a=>a[0]*d[0]+a[1]*d[1]+a[2]*d[2],z=o(b.z);return z<.3?null:[.5+o(b.x)/z*f/rect.w,.5+o(b.y)/z*f/rect.h,f/z];};
 const noC={t:0,get pos(){return POS},get lieu(){return LG},get ac(){return S.son?ac:null},part:(...a)=>Gens.part(...a),mob(p){noMob=p;},coupe(){const c=$('coupe');c.classList.remove('va');void c.offsetWidth;c.classList.add('va');},tir:(...a)=>Feux.tir(...a),proj:noProj,coc:d=>coc(d),ton,dire,bip,son:s=>jouer(s),
  feuVu:(x,cam,f)=>Object.values(x.fb).some(({ev})=>{const p=noProj(ev.p,cam,f);return p&&p[0]>-.05&&p[0]<1.05&&p[1]>.1&&p[1]<1.12;})};
-async function jouerNoce(i){if(jouerNoce.va)return;jouerNoce.va=1;const k=$('charge'),b=$('nGr').children[i].querySelector('button');k.hidden=false;k.textContent='Les invités arrivent…';$('nGr').classList.add('att');
- try{await gensLa;await Moteur.noce(Noce.META);}catch(e){console.error(e);k.textContent='Le mariage n’a pas pu se charger. Vérifie ta connexion et réessaie.';jouerNoce.va=0;$('nGr').classList.remove('att');return;}k.hidden=true;jouerNoce.va=0;$('nGr').classList.remove('att');
+async function jouerNoce(i){if(jouerNoce.va)return;jouerNoce.va=1;musJoue();const k=$('charge'),b=$('nGr').children[i].querySelector('button');k.hidden=false;k.textContent='Les invités arrivent…';$('nGr').classList.add('att');
+ try{await gensLa;await Moteur.noce(Noce.META);}catch(e){console.error(e);k.textContent='Le mariage n’a pas pu se charger. Vérifie ta connexion et réessaie.';musStop();jouerNoce.va=0;$('nGr').classList.remove('att');return;}k.hidden=true;jouerNoce.va=0;$('nGr').classList.remove('att');
  const E=Noce.ET[i],K=Carriere.kit(S.chap>=3?S.car.mat:[]);K.nom='Reflex et flash cobra';K.f0=24;K.f1=Math.max(105,K.f1);K.N=Math.min(K.N,2.8);K.cob=1;K.iso=Math.max(K.iso,6400);
  mission={no:{i,et:{},ph:{}},o:{cl:E.n,mot:'',li:E.li,met:'clair',cr:[],paie:0,rival:0},K,t0:t,dur:600,prog:'noce',d1:300,ph:[],fin:0,ev:1e12,gagn:{},res:3};
  K_=K;S.met='clair';S.theme='classique';S.heure='nuit';S.ori=innerWidth<700?'v':'h';S.acs='non';allerA(E.li);S.lieu='quai';borner();cartes=400;bat=100;[xN,zN]=E.dep;S.yaw=0;S.pitch=-.03;
@@ -594,5 +609,5 @@ $('bAcp').onclick=()=>{if(expo)return;S.acc=+!S.acc;$('bAcp').textContent=S.acc?
 $('bEss').onclick=()=>{if(expo)return;occupe='chiffon';compte=1.4;dire('Chiffon microfibre…',1.4);setTimeout(()=>{gouttes=0;occupe='';},1300);};
 addEventListener('pointerdown',()=>{if(ac&&ac.state!=='running')ac.resume?.();});
 if(ready){if(S.lieu==='orage')S.lieu='quai';allerA(S.lieu);Feux.programme('fin',0);}habiller();effets();molette();majTuiles();taille();accueil();requestAnimationFrame(boucle);if(ready){const k=$('charge');gensLa=Moteur.humains(p=>{k.textContent='Le public arrive… '+Math.round(p*100)+' %';});gensLa.catch(e=>console.error('humains',e)).finally(()=>k.hidden=true);}
-window.__jeu={get pp(){return POS},Orage,Noce,jouerNoce,noSaute,get LG(){return LG},set forcer(v){window.__casse=v},get etat(){return{expo:!!expo,bj:!!bj,occupe,armee,aFinir:!!aFinir,cartes,beau:S.beau}},Carriere,labo,get bj(){return bj},set pos(v){[xN,zN]=v},set crep(v){crepT=v},allerA,Gens,get mission(){return mission},set tt(v){if(mission)mission.t0-=v},get K(){return K_},S,CL,jouer,get bus(){return bus},Feux,get expo(){return expo},get photos(){return photos},get t(){return t}};
+window.__jeu={mus,get pp(){return POS},Orage,Noce,jouerNoce,noSaute,get LG(){return LG},set forcer(v){window.__casse=v},get etat(){return{expo:!!expo,bj:!!bj,occupe,armee,aFinir:!!aFinir,cartes,beau:S.beau}},Carriere,labo,get bj(){return bj},set pos(v){[xN,zN]=v},set crep(v){crepT=v},allerA,Gens,get mission(){return mission},set tt(v){if(mission)mission.t0-=v},get K(){return K_},S,CL,jouer,get bus(){return bus},Feux,get expo(){return expo},get photos(){return photos},get t(){return t}};
 }
