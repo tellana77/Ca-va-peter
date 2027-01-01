@@ -58,6 +58,8 @@ const CHAP=[
  {t:'Concours international',li:'quai',met:'bruine',dur:600,prog:'soiree',d1:240,theme:'ete',min:90,rival:92,besoin:10,cr:[['rep','pont'],['reflet'],['trio'],['bruit']],paie:1000,men:['Je n’ai plus rien à t’apprendre. Ce soir, je suis seulement venu regarder.'],fin:'Première place. Tu te souviens du jetable ?'}];
 const SPE={portrait:{n:'Portraitiste',f:m=>m.portrait>1||m.danse},paysage:{n:'Paysagiste',f:m=>m.sujets.length&&m.hor>.1},detail:{n:'Chasseur de détail',f:m=>m.f>=60},retro:{n:'Âme argentique',f:m=>!!m.film}};
 const PRO={bruit:.55,clip:8,iso:25600,N:2.8,f0:14,f1:200,mou:0,tre:.45,tele:1,nd:1,cob:1,fl:260,gout:.5,bat:0,nom:'Plein format pro'};
+// Le boîtier de la danseuse : un hybride haut de gamme, tout débloqué
+const HYB={...PRO,hyb:1,bruit:.42,clip:10,iso:51200,tre:.3,gout:.3,bat:1,nom:'Hybride plein format'};
 function kit(m){const h=x=>m.includes(x);return{bruit:h('pro')?.5:h('expert')?1:2.1,clip:h('pro')?9:h('expert')?6:3.2,iso:h('pro')?25600:h('expert')?12800:3200,N:h('stand28')?2.8:4,f0:h('ugc')?14:24,f1:h('zoom')?200:70,mou:h('stand28')?0:.45,tre:h('carbone')?.35:1.3,tele:h('tele'),nd:h('nd'),cob:h('cobra')?1:0,fl:60,gout:h('housse')?.33:1,bat:h('batt')?2:1,nom:h('pro')?'Plein format pro':h('expert')?'Boîtier expert':'Vieux reflex'};}
 const F={saule:'un saule doré',coeur:'un cœur rouge',palmier:'un palmier',crossette:'une crossette en croix',chrysantheme:'un chrysanthème',anneau:'un anneau',dahlia:'un dahlia'};
 const REP={roue:'la grande roue',pont:'le pont suspendu',phare:'le phare',tour:'la grande tour',arches:'le pont aux arches',clocher:'le clocher'};
@@ -88,5 +90,5 @@ function offre(rep,mat,fid={}){if(Math.random()<.2){const c=pk([['Météo Magazi
 const txt=c=>C[c[0]].t(c[1]),ok=(c,m)=>!!C[c[0]].f(m,c[1]);
 function verdict(o,ph){const n=ph.crit.filter(Boolean).length,t=ph.crit.length,r=n/t,q=ph.note;const sc=q*(.5+.5*r),bat=o.rival&&sc<o.rival*.86;const ok=r>=.5&&q>=42&&!bat;let pay=ok?Math.round(o.paie*(.35+.65*r)*Math.min(1.25,.35+q/110)/5)*5:0;const par=r===1&&q>=75;if(par)pay+=Math.round(o.paie*.2/5)*5;
  return{pay,ok,rep:par?2:ok?1:-1,bat,mot:bat?'Bruno nous a livré mieux ce soir. Ce sera pour une prochaine fois.':par?pk(['Exactement ce qu’on voulait. On te rappelle.','Parfait. Ajoute un pourboire, tu l’as mérité.','On ne change rien, elle part à l’impression.']):ok?(r<1?'On la prend, mais il manquait quelque chose au cahier des charges.':'Le compte y est. La prochaine fois, soigne la technique.'):(q<45?'Désolé, techniquement ce n’est pas publiable.':'Jolie photo, mais ce n’est pas du tout ce qu’on avait demandé.')};}
-return{ACC,EQ,equiper,MARIAGE,POSES,APP,LOOK,CHAP,SPE,BOUT,PRO,kit,offre,txt,ok,verdict,NM,LR};
+return{ACC,EQ,equiper,MARIAGE,POSES,APP,LOOK,CHAP,SPE,BOUT,PRO,HYB,kit,offre,txt,ok,verdict,NM,LR};
 })();
