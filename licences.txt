@@ -25,3 +25,4 @@ SOFTWARE.
 Sons : « fireworks exploding 1 » par soundmary et « Distant Explosion » par VanEngelen, freesound.org, CC0.
 
 Mariés et danseuse : modèles Microsoft Rocketbox (licence MIT ci-dessus). Robe, voile, poses et chorégraphie faits pour ce jeu.
+Gymnaste et danseuse HD : maillage et textures d'après Microsoft Rocketbox (licence MIT), mouvements faits pour ce jeu. Ballet de drones : création originale.

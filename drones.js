@@ -1,0 +1,41 @@
+// Ballet de drones : 320 points lumineux qui décollent, dessinent des formes et se reposent. Tout dépend du temps, donc rejouable.
+'use strict';
+const Drones=(()=>{
+const N=320,buf=new Float32Array(N*12),PI=Math.PI,C={r:[1,.10,.08],o:[1,.36,.05],j:[1,.72,.16],v:[.16,1,.30],t:[.08,.9,.85],b:[.16,.34,1],m:[.62,.18,1],p:[1,.25,.55],w:[1,.93,.85]};
+// un dessin est une liste de traits [couleur, points] ; les drones se répartissent sur la longueur
+const arc=(x,y,r,a,b,n=24,k=1)=>Array.from({length:n+1},(_,i)=>{const u=a+(b-a)*i/n;return[x+r*Math.cos(u)*k,y+r*Math.sin(u)];}),cer=(x,y,r,n)=>arc(x,y,r,0,2*PI,n||36);
+const par=(f,n=90)=>Array.from({length:n+1},(_,i)=>f(i/n)),mir=L=>L.flatMap(([c,p])=>[[c,p],[c,p.map(q=>[-q[0],...q.slice(1)])]]);
+const F={
+'Cœur':()=>[['r',par(u=>{const a=u*2*PI;return[.062*16*Math.sin(a)**3,.062*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))+.1];})],['p',par(u=>{const a=u*2*PI;return[.040*16*Math.sin(a)**3,.040*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))+.1];})]],
+'Étoile':()=>[['j',par(u=>{const i=u*10,k=Math.floor(i),f=i-k,P=j=>{const r=j%2?.42:1,a=PI/2+j*PI/5;return[r*Math.cos(a),r*Math.sin(a)];},a=P(k),b=P(k+1);return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];},100)],['o',par(u=>{const i=u*10,k=Math.floor(i),f=i-k,P=j=>{const r=j%2?.26:.62,a=PI/2+j*PI/5;return[r*Math.cos(a),r*Math.sin(a)];},a=P(k),b=P(k+1);return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];},100)]],
+'Papillon':()=>[...mir([['m',[[.05,.12],[.22,.55],[.55,.88],[.92,.90],[1.04,.66],[.92,.34],[.62,.10],[.06,.02]]],['p',[[.05,-.04],[.50,-.06],[.78,-.26],[.74,-.60],[.50,-.80],[.28,-.62],[.06,-.14]]],['t',[[.26,.36],[.52,.62],[.78,.66],[.76,.46],[.50,.26],[.26,.36]]],['j',cer(.50,-.40,.12,14)],['w',[[.02,.30],[.10,.58],[.22,.78]]]]),['w',[[0,.34],[0,-.46]]]],
+'Colombe':()=>[['w',[[-1.05,.02],[-.92,.16],[-.74,.20],[-.58,.10],[-.34,.02],[-.02,.06],[.30,-.02],[.62,-.14],[1.04,-.10],[.86,-.26],[1.02,-.42],[.60,-.36],[.26,-.44],[-.10,-.44],[-.44,-.32],[-.70,-.10],[-.88,.02],[-1.05,.02]]],['w',[[-.30,.02],[-.34,.40],[-.20,.74],[.10,1.0],[.08,.72],[.30,.84],[.26,.56],[.46,.60],[.34,.28],[.14,.04]],1],['t',[[-.12,.10],[-.12,.40],[.06,.66]],1],['v',[[-1.02,-.02],[-1.14,-.16],[-1.20,-.34]]],['v',[[-1.14,-.16],[-1.02,-.24]]]],
+'Planète':()=>[['b',cer(0,0,.62)],['t',arc(0,.0,.60,.35,PI-.35,16)],['t',par(u=>[.60*Math.cos(PI*u)*.97,-.16-.06*Math.sin(PI*u)],16)],['o',par(u=>{const a=u*2*PI,x=1.12*Math.cos(a),y=.26*Math.sin(a);return[x*.94-y*.34,x*.34+y*.94,y*2.2];},80)],['j',par(u=>{const a=u*2*PI,x=.92*Math.cos(a),y=.19*Math.sin(a);return[x*.94-y*.34,x*.34+y*.94,y*2.2];},80)]],
+'Cube':()=>{const P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(p=>p.map(v=>v*.62)),L=[];for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4];L.push(['t',[[...a,.62],[...b,.62]]],['m',[[...a,-.62],[...b,-.62]]],['w',[[...a,-.62],[...a,.62]]]);}return L;},
+'Rose':()=>[['r',par(u=>{const a=u*6.2*PI,r=.06+.40*u;return[r*Math.cos(a)*(1+.10*Math.sin(3*a)),.46+r*Math.sin(a)*(1+.10*Math.cos(3*a))];},120)],['p',par(u=>{const a=u*2*PI;return[.52*Math.cos(a)*(1+.07*Math.cos(5*a)),.46+.50*Math.sin(a)*(1+.07*Math.cos(5*a))];},60)],['v',[[0,-.06],[.04,-.40],[-.02,-.72],[.04,-1.06]]],['v',[[.03,-.44],[.28,-.28],[.54,-.32],[.36,-.52],[.03,-.48]]],['v',[[0,-.70],[-.26,-.54],[-.50,-.60],[-.32,-.78],[0,-.74]]]],
+'Appareil photo':()=>[['w',[[-1,-.56],[-1,.36],[-.52,.36],[-.38,.62],[.38,.62],[.52,.36],[1,.36],[1,-.56],[-1,-.56]]],['t',cer(0,-.06,.46)],['b',cer(0,-.06,.30,28)],['j',cer(0,-.06,.12,14)],['r',cer(.76,.16,.08,10)],['w',[[-.84,.36],[-.84,.46],[-.64,.46],[-.64,.36]]]],
+'Fusée':()=>[['w',[[0,1.08],[.20,.80],[.30,.44],[.30,-.34],[-.30,-.34],[-.30,.44],[-.20,.80],[0,1.08]]],['t',cer(0,.34,.15,16)],...mir([['r',[[.30,-.02],[.62,-.40],[.62,-.66],[.30,-.34]]],['o',[[.20,-.42],[.16,-.74],[.05,-1.04]]],['j',[[.10,-.42],[.09,-.64],[0,-.86]]]])],
+'Tour Eiffel':()=>[...mir([['j',[[.02,1.0],[.05,.62],[.11,.26],[.20,-.06],[.34,-.42],[.56,-.94],[.34,-.94],[.24,-.66],[.12,-.52],[0,-.48]]],['o',[[.17,.0],[.05,-.40]]],['o',[[.05,.0],[.28,-.40]]],['o',[[.09,.24],[.02,.02]]],['o',[[.01,.26],[.16,.03]]]]),['w',[[-.24,.0],[.24,.0]]],['w',[[-.42,-.42],[.42,-.42]]],['w',[[0,1.0],[0,1.14]]]],
+'Galaxie':()=>{const L=[];for(let b=0;b<4;b++)L.push([b%2?'m':'b',par(u=>{const a=b*PI/2+u*3.5,r=.10+1.0*u;return[r*Math.cos(a),r*Math.sin(a)*.52,r*Math.sin(a)*.75];},50)]);L.push(['j',cer(0,0,.09,12)],['w',par(u=>[.2*Math.cos(u*2*PI),.11*Math.sin(u*2*PI),.15*Math.sin(u*2*PI)],20)]);return L;},
+'Baleine':()=>[['b',[[-1.06,-.10],[-1.0,.20],[-.76,.40],[-.36,.44],[.06,.34],[.42,.12],[.66,.02],[.82,.20],[.80,.46],[.98,.34],[1.18,.42],[1.06,.16],[.88,.0],[.72,-.16],[.36,-.38],[-.10,-.50],[-.60,-.48],[-.94,-.32],[-1.06,-.10]]],['t',[[-1.02,-.14],[-.66,-.20],[-.30,-.32],[-.02,-.48]]],['t',[[-.40,-.24],[-.22,-.56],[.02,-.72],[-.02,-.44]]],['w',cer(-.72,.06,.05,8)],['w',[[-.62,.50],[-.62,.72],[-.78,.90],[-.90,.84]]],['w',[[-.62,.72],[-.46,.90],[-.34,.84]]]]};
+const NOMS=Object.keys(F),cache={};
+function forme(k){if(cache[k])return cache[k];const L=F[k](),S=[];let T=0;for(const[c,p,aile]of L)for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],l=Math.hypot(b[0]-a[0],b[1]-a[1],(b[2]||0)-(a[2]||0));if(l>1e-6){S.push([a,b,l,C[c],aile||0]);T+=l;}}
+ const o=[];let s=0,acc=0;for(let i=0;i<N;i++){const d=(i+.5)/N*T;while(acc+S[s][2]<d&&s<S.length-1)acc+=S[s++][2];const[a,b,l,c,w]=S[s],u=(d-acc)/l;o.push({p:[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,(a[2]||0)+((b[2]||0)-(a[2]||0))*u],c,w});}
+ // rangement : chaque drone garde à peu près sa place d'un dessin à l'autre, sans croiser toute la flotte
+ o.sort((a,b)=>Math.floor((a.p[0]+1.3)*6)-Math.floor((b.p[0]+1.3)*6)||a.p[1]-b.p[1]);return cache[k]=o;}
+const DEC=6.5,MO=5,TE=11,FIN=6;let o=null;
+const bruit=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x);},doux=u=>{u=Math.max(0,Math.min(1,u));return u*u*u*(u*(u*6-15)+10);};
+function debut(t,lieu,liste){const T=lieu.tir,sol=Math.max(4,T[1]);o={t,l:liste,c:[T[0],sol+128,T[2]],sol,R:62,fin:t+DEC+liste.length*(MO+TE)+FIN};return o.fin;}
+// où en est le spectacle
+function etat(t){if(!o||t<o.t||t>o.fin)return null;const u=t-o.t-DEC,n=o.l.length;if(u<0)return{ph:'decolle',k:0,r:-u};const k=Math.floor(u/(MO+TE)),v=u-k*(MO+TE);if(k>=n)return{ph:'fin',k:n-1,r:0};return v<MO?{ph:'vole',k,nom:o.l[k],r:MO-v,v:v/MO}:{ph:'place',k,nom:o.l[k],r:MO+TE-v,v:1};}
+function pos(k,i,t){const f=forme(o.l[k])[i],a=.34*Math.sin(t*.42+k),c=Math.cos(a),s=Math.sin(a);let[x,y,z]=f.p;if(f.w)y=.04+(y-.04)*(1+.16*Math.sin(t*2.1));if(o.l[k]==='Cube'||o.l[k]==='Galaxie'){const q=t*.35+k,e=Math.cos(q),g=Math.sin(q);if(o.l[k]==='Cube'){[x,z]=[x*e+z*g,z*e-x*g];const h=.42;[y,z]=[y*Math.cos(h)-z*Math.sin(h),z*Math.cos(h)+y*Math.sin(h)];}else{const r=Math.hypot(x,y/.52),b=Math.atan2(y/.52,x)+q;x=r*Math.cos(b);y=r*.52*Math.sin(b);z=r*.75*Math.sin(b);}}
+ return[o.c[0]+(x*c+z*s)*o.R,o.c[1]+y*o.R,o.c[2]+(z*c-x*s)*o.R];}
+const parc=i=>{const q=i%20,r=Math.floor(i/20);return[o.c[0]+(q-9.5)*5.2,o.sol+1,o.c[2]+(r-7.5)*4.5];},nuage=i=>{const q=i%20,r=Math.floor(i/20);return[o.c[0]+(q-9.5)*7.4,o.c[1]-46+r*5.6,o.c[2]+(bruit(i)-.5)*20];};
+function maj(t){const e=etat(t);if(!e)return 0;for(let i=0;i<N;i++){let p,c,f=1;const b=bruit(i+3),mel=(A,B,u)=>A.map((v,j)=>v+(B[j]-v)*u),u0=t-o.t;
+  if(e.ph==='decolle'){const u=doux((u0/DEC*1.35)-b*.35);p=mel(parc(i),nuage(i),u);c=C.w;f=.25+.55*u;}
+  else if(e.ph==='vole'){const u=doux(e.v*1.28-b*.28),A=e.k?pos(e.k-1,i,t):nuage(i),B=pos(e.k,i,t),cA=e.k?forme(o.l[e.k-1])[i].c:C.w;p=mel(A,B,u);p[2]+=Math.sin(u*PI)*(b-.5)*44;p[1]+=Math.sin(u*PI)*(b-.5)*12;c=mel(cA,forme(o.l[e.k])[i].c,u);f=1-.72*Math.sin(Math.min(1,e.v)*PI);}
+  else if(e.ph==='place'){p=pos(e.k,i,t);c=forme(o.l[e.k])[i].c;f=1+.06*Math.sin(t*3+i);}
+  else{const v=(t-(o.fin-FIN))/FIN,u=doux(v*1.3-b*.3);p=mel(pos(e.k,i,t),parc(i),u);c=mel(forme(o.l[e.k])[i].c,C.w,Math.min(1,v*2));f=(1-u)*.8+.05;}
+  buf.set([p[0]+.22*Math.sin(t*1.3+i),p[1]+.22*Math.sin(t*1.7+i*2.3),p[2],0,c[0],c[1],c[2],26*f,0,0,0,0],i*12);}return N;}
+return{debut,etat,maj,buf,NOMS,arrete(){o=null;},point:(i,t)=>{const e=etat(t);return e?.nom?pos(e.k,i,t):null;},get centre(){return o?.c},get R(){return o?.R||0},get N(){return N},get on(){return!!o},forme};
+})();
