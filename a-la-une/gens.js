@@ -1,6 +1,6 @@
 // Photographes et passants : modèles Microsoft Rocketbox (MIT), poses mélangées
 import * as T from './three.min.js';
-import {mat,U,Vol,instancier} from './ville.js';
+import {mat,U,Vol,instancier} from './paris.js';
 const KL=['Female_Adult_05','Male_Adult_07','Female_Adult_15','Male_Adult_12','Female_Adult_09','Male_Adult_05','Female_Adult_04','Male_Adult_03'];
 export class Gens{
  constructor(sc,MO){this.sc=sc;this.L=[];this.K={};this.MO=MO;}

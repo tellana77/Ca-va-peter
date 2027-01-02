@@ -5,4 +5,12 @@ Matières (asphalte, trottoir, brique, béton) : Poly Haven, CC0.
 arrivee.mp3 : musique composée pour ce jeu, jouée avec les échantillons VSCO 2 Community Edition (Versilian Studios), CC0.
 three.min.js : three.js 0.188, licence MIT, (c) 2010-2026 three.js authors.
 peerjs.min.js : PeerJS 1.5.5, licence MIT, (c) 2015 Michelle Bu and Eric Zhang.
-Ville, créatures, sons et enseignes : faits pour ce jeu. Toutes les marques affichées sont inventées.
+Plan du 13e arrondissement : recomposé à l'échelle 1 à partir de données publiques (relevé de janvier 2027) :
+ - Ville de Paris, opendata.paris.fr (voirie, éclairage, arbres, signalisation, stationnement, mobilier), licence ODbL
+ - Apur, opendata.apur.org (emprise bâtie, hauteurs, commerces BDCOM), licence ODbL
+ - IGN, geoservices.ign.fr (BD TOPO, RGE ALTI, modèle de surface), Licence Ouverte Etalab 2.0
+ - Île-de-France Mobilités, data.iledefrance-mobilites.fr (arrêts et lignes), Licence Ouverte / ODbL
+ - OpenStreetMap, (c) les contributeurs OpenStreetMap, ODbL, openstreetmap.org/copyright
+Le fichier paris13.dat, tiré de ces bases, est mis à disposition sous licence ODbL 1.0.
+Noms de rues, d'arrêts et de commerces : ceux de ces bases. Ils situent les lieux et n'impliquent aucun partenariat.
+Façades, véhicules, créatures et sons : dessinés pour ce jeu, d'après l'époque de chaque immeuble.
